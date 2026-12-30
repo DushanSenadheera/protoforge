@@ -4,6 +4,7 @@
 
 ### Added
 
+- Static build of the editor for Netlify, without the compiler. See the [guide](docs/guides/netlify.md).
 - Docker setup that runs the editor and compiler in containers. See the [guide](docs/guides/docker.md).
 - Syntax highlighting in the sketch editor.
 - Dark theme with a toggle in the top bar. It follows the system setting until you choose.

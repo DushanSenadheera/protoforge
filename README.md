@@ -53,6 +53,12 @@ Set `PORT` to use another port.
 
 The first visit opens a blinking LED circuit. Press **Run simulation**, or open **RGB mixer example** from the Components panel and drag the dial. The [user guide](docs/guides/user-guide.md) covers the workspace, example projects and the virtual Wi-Fi gateway.
 
+## Host the editor
+
+The editor and simulator can be published as a static site. [netlify.toml](netlify.toml) holds the settings for Netlify, so importing the repository there is enough. Visitors can wire circuits, run the examples and load HEX files. They cannot compile sketches, because the compiler stays on your own machine.
+
+Read the [Netlify guide](docs/guides/netlify.md) before publishing. It covers the steps, limits and a license review.
+
 ## Repository layout
 
 | Path                                     | Contents                                                               |
@@ -68,15 +74,16 @@ The first visit opens a blinking LED circuit. Press **Run simulation**, or open 
 
 ## Commands
 
-| Command                  | Purpose                                                                  |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `npm run check`          | Formatting, types and unit tests. Takes seconds and needs no toolchain.  |
-| `npm test`               | Check, build and browser tests. Needs the Node setup above and Chromium. |
-| `npm run test:container` | Build the Docker image and test the running containers.                  |
-| `npm run build:web`      | Rebuild the editor after UI or simulator changes.                        |
-| `npm run build:firmware` | Rebuild changed example sketches. Add `-- --force` to rebuild all.       |
-| `npm run bench`          | Measure the circuit solver.                                              |
-| `npm run format`         | Format all files.                                                        |
+| Command                  | Purpose                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| `npm run check`          | Formatting, types and unit tests. Takes seconds and needs no toolchain.           |
+| `npm test`               | Check, build and browser tests. Needs the Node setup above and Chromium.          |
+| `npm run test:container` | Build the Docker image and test the running containers.                           |
+| `npm run build:web`      | Rebuild the editor after UI or simulator changes.                                 |
+| `npm run build:hosted`   | Build the static editor for [Netlify](docs/guides/netlify.md) into `dist/hosted`. |
+| `npm run build:firmware` | Rebuild changed example sketches. Add `-- --force` to rebuild all.                |
+| `npm run bench`          | Measure the circuit solver.                                                       |
+| `npm run format`         | Format all files.                                                                 |
 
 ## Contributing
 

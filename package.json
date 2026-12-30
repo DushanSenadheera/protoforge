@@ -22,6 +22,7 @@
     "setup": "sh scripts/setup-toolchain.sh",
     "start": "PROTOFORGE_LOCAL_BUILD=1 node apps/server/src/index.ts",
     "build": "npm run build:firmware && npm run build:web",
+    "build:hosted": "npm run build:firmware && node scripts/build-web.ts --hosted",
     "build:web": "node scripts/build-web.ts",
     "build:firmware": "node scripts/build-firmware.ts",
     "typecheck": "node scripts/typecheck.ts",

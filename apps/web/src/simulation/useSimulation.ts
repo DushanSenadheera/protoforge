@@ -8,6 +8,7 @@ import {
 import type { Command, Message } from '@protoforge/simulator'
 import { circuit, MAX_RUN_CYCLES, type Project } from '@protoforge/workspace'
 import { useEffect, useMemo, useReducer, useRef } from 'react'
+import { hosted } from '../hosting'
 import { useNetwork } from '../network/network'
 import { initialState, reduce } from './state'
 
@@ -44,7 +45,11 @@ export function useSimulation(initial: Stimulus[] = []) {
       const firmware = wiring.board && !isESP(wiring.board)
       if (firmware) {
         if (!p.hex || revision(p) !== p.built)
-          throw Error('Source changed. Compile or load matching AVR HEX.')
+          throw Error(
+            hosted
+              ? 'Source changed. Load matching AVR HEX.'
+              : 'Source changed. Compile or load matching AVR HEX.',
+          )
         flash(p.hex)
       }
       const w = new Worker('/worker.js', { type: 'module' })

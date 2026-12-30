@@ -2,11 +2,13 @@ import { CONTROLLER } from '@protoforge/core'
 import type { Command } from '@protoforge/simulator'
 import { useState, useRef, useEffect } from 'react'
 import { Wifi, WifiOff } from 'lucide-react'
+import { hosted } from '../hosting'
 import { parseReading } from './readings'
 
 type Link = { write: (bytes: { byte: number }[]) => void; close: () => void }
 function destination(address: string) {
-  if (!address) return '/telemetry'
+  // The test webhook is a route of the local server.
+  if (!address && !hosted) return '/telemetry'
   const url = new URL(address)
   if (url.protocol !== 'https:' || url.username || url.password || url.hash)
     throw Error()
@@ -152,7 +154,11 @@ export function NetworkPanel({ net }: { net: Controls }) {
             aria-label="HTTPS webhook"
             type="password"
             autoComplete="off"
-            placeholder="Blank for local test, or HTTPS webhook"
+            placeholder={
+              hosted
+                ? 'HTTPS webhook'
+                : 'Blank for local test, or HTTPS webhook'
+            }
             value={url}
             onChange={(e) => edit(e.target.value)}
           />
@@ -160,7 +166,7 @@ export function NetworkPanel({ net }: { net: Controls }) {
         <button disabled={!net.allowed} onClick={() => net.toggle(url)}>
           {net.connected
             ? 'Disconnect'
-            : url.trim()
+            : hosted || url.trim()
               ? 'Connect to cloud'
               : 'Connect locally'}
         </button>

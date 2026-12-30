@@ -8,7 +8,7 @@ import { telemetryRoute } from './telemetry-route.ts'
 export const HOST = '127.0.0.1'
 
 /** Only bundled code runs. HTTPS stays open for the webhook a user enters. */
-const CONTENT_POLICY = [
+export const CONTENT_POLICY = [
   "default-src 'none'",
   "script-src 'self'",
   "worker-src 'self'",

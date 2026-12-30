@@ -4,6 +4,8 @@
 
 Start the workbench with `npm start` or [Docker](docker.md) and open http://127.0.0.1:4174/. See the [README](../../README.md) for setup.
 
+A [hosted copy](netlify.md) has no **Compile sketch** button and no local test webhook. There, run the examples, load a HEX file or use an HTTPS webhook. Changed sketches and the multi-file example need a HEX file built elsewhere.
+
 The layout has four areas: parts and examples on the left, the circuit in the center, **Code** and **Inspector** on the right, and monitors below. The moon or sun button in the top bar switches between light and dark. The theme follows your system until you choose one.
 
 ## Choosing a board
@@ -119,6 +121,6 @@ Dashboard plots local serial readings. In your own sketch use `Serial.begin(9600
 
 The virtual adapter listens for newline-terminated numeric readings such as `Temperature=23`. It posts the most recent value per key, up to 12 keys per second, in a body like `{"readings":{"Temperature":23}}`. The sketch receives newline-terminated `WIFI CONNECTED`, `WIFI DISCONNECTED`, `HTTP 204` or `HTTP ERROR` messages via Serial. A successful endpoint may return the header `X-Protoforge-Command: 0` or `1`. This appends the digit to the status line, for example `HTTP 200 0`, to control the example lamp.
 
-For browser uploads configure the receiver to allow the local app origin (normally http://127.0.0.1:4174), POST and the Content-Type header in its CORS preflight. Expose X-Protoforge-Command via Access-Control-Expose-Headers for commands. Redirects and browser credentials are disabled. Requests time out after eight seconds. HTTP ERROR may indicate a CORS issue, timeout or connectivity failure.
+For browser uploads configure the receiver to allow the local app origin (normally http://127.0.0.1:4174, or the site address of a hosted copy), POST and the Content-Type header in its CORS preflight. Expose X-Protoforge-Command via Access-Control-Expose-Headers for commands. Redirects and browser credentials are disabled. Requests time out after eight seconds. HTTP ERROR may indicate a CORS issue, timeout or connectivity failure.
 
 The adapter models a serial gateway. Actual radio propagation, ESP firmware, native WiFi.h APIs, MQTT and cloud account provisioning are outside this feature. Replay feeds recorded replies back at their original virtual cycles and sends no HTTP requests.

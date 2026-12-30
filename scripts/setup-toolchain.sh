@@ -2,7 +2,7 @@
 # Installs the pinned Arduino toolchain into .tools/.
 set -eu
 cd "$(dirname "$0")/.."
-# Linux builds are for the Dockerfile. Outside a container the compiler needs macOS.
+# Linux builds are for the Dockerfile and netlify.toml. Outside a container the compiler needs macOS.
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)
     platform=macOS_ARM64

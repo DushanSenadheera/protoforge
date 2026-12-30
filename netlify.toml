@@ -1,0 +1,16 @@
+# Static editor without the compiler. See docs/guides/netlify.md.
+[build]
+  command = "npm run setup && npm run build:hosted"
+  publish = "dist/hosted"
+
+[build.environment]
+  NPM_FLAGS = "--ignore-scripts"
+
+# Keep these equal to apps/server/src/server.ts. A browser test compares them.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Cross-Origin-Resource-Policy = "same-origin"

@@ -1,6 +1,7 @@
 import { CLOCK_HZ } from '@protoforge/core'
 import { ChevronDown, ChevronUp, Terminal } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { hosted } from '../hosting'
 import { NetworkPanel } from '../network/network'
 import type { Workbench } from '../workbench/useWorkbench'
 import { Dashboard } from './Dashboard'
@@ -124,7 +125,9 @@ function GpioLog({ bench }: { bench: Workbench }) {
         <em>GPIO</em>{' '}
         {s.error ||
           (avr && !ready
-            ? 'Compile the sketch or load matching AVR HEX.'
+            ? hosted
+              ? 'Load matching AVR HEX.'
+              : 'Compile the sketch or load matching AVR HEX.'
             : 'Waiting for signal changes…')}
       </div>
     </>

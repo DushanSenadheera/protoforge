@@ -20,7 +20,7 @@ import { download } from '../workbench/storage'
 import { useTheme } from '../workbench/theme'
 import type { Workbench } from '../workbench/useWorkbench'
 
-const REPOSITORY = 'https://github.com/DushanSenadheera/protoforge'
+export const REPOSITORY = 'https://github.com/DushanSenadheera/protoforge'
 
 /** Project actions and run controls. */
 export function Header({

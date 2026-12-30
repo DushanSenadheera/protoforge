@@ -2,8 +2,10 @@ import { DEFAULT_BOARD, isBoard, isESP } from '@protoforge/core'
 import { boardKinds, library, type Kind } from '@protoforge/workspace'
 import { Upload } from 'lucide-react'
 import { useRef } from 'react'
+import { hosted } from '../hosting'
 import { download } from '../workbench/storage'
 import type { Workbench } from '../workbench/useWorkbench'
+import { REPOSITORY } from './Header'
 import { SketchEditor } from './SketchEditor'
 
 /** Board choice, source editor and firmware build. */
@@ -89,19 +91,36 @@ export function CodePanel({
                 </option>
               ))}
             </select>
-            <button
-              className="compile"
-              onClick={compiler.building ? compiler.cancel : bench.build}
-            >
-              {compiler.building ? 'Cancel build' : 'Compile sketch'}
-            </button>
+            {!hosted && (
+              <button
+                className="compile"
+                onClick={compiler.building ? compiler.cancel : bench.build}
+              >
+                {compiler.building ? 'Cancel build' : 'Compile sketch'}
+              </button>
+            )}
             {compiler.result && (
               <pre className="diagnostic">{compiler.result}</pre>
             )}
-            <p>
-              Compile trusted sketches locally. Put nested C/C++ files in src/
-              and include headers by their relative path.
-            </p>
+            {hosted ? (
+              <p>
+                Compiling is not available on this site. Run an example, load a
+                HEX file, or{' '}
+                <a
+                  href={REPOSITORY + '#quick-start'}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  run Protoforge on your computer
+                </a>{' '}
+                to compile sketches.
+              </p>
+            ) : (
+              <p>
+                Compile trusted sketches locally. Put nested C/C++ files in src/
+                and include headers by their relative path.
+              </p>
+            )}
             <button className="load" onClick={() => hex.current?.click()}>
               <Upload />
               Load {avr && avr !== DEFAULT_BOARD ? 'AVR' : 'Uno'} HEX

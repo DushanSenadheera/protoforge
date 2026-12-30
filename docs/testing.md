@@ -36,6 +36,7 @@ Browser suites run four at a time. Each starts its own server on a free port wit
 | [security](../tests/e2e/security.test.ts)             | Content policy, compiler file size limit, host files hidden from sketches                                               |
 | [boards](../tests/e2e/boards.test.ts)                 | Compiler target of each AVR board, Nano A7, manual ESP GPIO                                                             |
 | [theme](../tests/e2e/theme.test.ts)                   | System theme, saved choice                                                                                              |
+| [hosted](../tests/e2e/hosted.test.ts)                 | Static build: Netlify headers, example run, no compiler or local webhook                                                |
 | [editor](../tests/e2e/editor.test.ts)                 | Syntax colors and their alignment with the text while scrolling                                                         |
 
 ## Container suite
@@ -46,6 +47,7 @@ Browser suites run four at a time. Each starts its own server on a free port wit
 
 - Results are not compared with physical hardware or a reference circuit simulator.
 - Only Chromium is tested.
+- The static build is tested on a local file server, not on Netlify.
 - External webhook providers are tested through an intercepted response, not real accounts.
 - The compiler sandbox and the container have no independent review.
 - The container is tested on macOS with ARM. The x86 image was built and compiled a sketch under emulation. Windows is untested.

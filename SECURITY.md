@@ -15,6 +15,8 @@ Protoforge runs on your own machine for sketches you trust. The server is reacha
 - The macOS sandbox has no memory, total disk or process quota and has not been audited independently.
 - A content security policy allows only bundled scripts and styles.
 
+The [static build](docs/guides/netlify.md) contains no server or compiler and can be hosted publicly after the license review in its guide.
+
 Do not offer the compiler to other users or over a network. A hosted service needs the isolation described in [architecture](docs/architecture.md#compilation-boundary).
 
 ## Data

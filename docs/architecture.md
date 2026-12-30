@@ -68,6 +68,10 @@ The development server binds to 127.0.0.1. Inside the container it binds to all 
 
 [server.ts](../apps/server/src/server.ts) sends a content security policy with every response. Scripts, styles and workers must be files from the build, so pages cannot contain inline code. Add new files to the list in [static-route.ts](../apps/server/src/static-route.ts). Connections to any HTTPS host stay allowed, because the user chooses the webhook.
 
+## Static hosting
+
+`npm run build:hosted` builds the editor with `PROTOFORGE_HOSTED` set to true and writes it to `dist/hosted`. That build has no compile button and no local test webhook, because no server is behind it. [netlify.toml](../netlify.toml) repeats the response headers from `server.ts`. See [decision 3](decisions/0003-static-hosting.md).
+
 ## Compilation boundary
 
 Use Arduino CLI with fixed arduino:avr:uno profile, pinned offline core and toolchain. Begin with one .ino file and bundled core only. Return diagnostics, application Intel HEX without bootloader, source digest, artifact digest, flags and tool versions. Validate checksums, record types, addresses, overlaps, EOF and application range before little-endian flash loading. Preserve ELF privately only if needed for later source mapping. A failed or stale build cannot start.

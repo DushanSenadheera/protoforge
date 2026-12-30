@@ -653,6 +653,9 @@ select,
   grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
 }
 .library .load,
+.firmware a {
+  color: inherit;
+}
 .compile {
   margin-top: 9px;
 }
