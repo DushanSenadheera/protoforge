@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Uno · GPIO bench</title>
+<link rel="stylesheet" href="/bench.css" />
+<small>UNO R3 / 16 MHz · ENGINEERING BENCH</small>
+<h1>GPIO trace</h1>
+<label
+  >Firmware
+  <select id="firm">
+    <option>7</option>
+    <option>8</option>
+  </select></label
+>
+<label
+  >Wire to
+  <select id="wire">
+    <option>D7</option>
+    <option>D8</option>
+    <option>Open</option>
+  </select></label
+>
+<button id="run" disabled>Run 5.25 s</button>
+<section>
+  <i></i><strong id="state">Idle</strong> · 330 Ω → red LED → GND
+  <pre id="trace">Cycle       Pin changes       Current</pre>
+</section>
+<p>
+  Compiled Uno firmware · AVR8js · approximate series DC model. Playback runs at
+  worker speed.
+</p>
+<script type="module" src="/bench.js"></script>

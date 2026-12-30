@@ -1,0 +1,15 @@
+{
+  "name": "@protoforge/simulator",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "dependencies": {
+    "@protoforge/core": "0.1.0",
+    "avr8js": "0.21.0"
+  }
+}

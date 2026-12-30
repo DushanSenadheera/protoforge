@@ -1,0 +1,44 @@
+{
+  "name": "protoforge",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/DushanSenadheera/protoforge#readme",
+  "bugs": "https://github.com/DushanSenadheera/protoforge/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DushanSenadheera/protoforge.git"
+  },
+  "description": "Browser workbench for wiring, programming and simulating Arduino circuits",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "sh scripts/setup-toolchain.sh",
+    "start": "PROTOFORGE_LOCAL_BUILD=1 node apps/server/src/index.ts",
+    "build": "npm run build:firmware && npm run build:web",
+    "build:web": "node scripts/build-web.ts",
+    "build:firmware": "node scripts/build-firmware.ts",
+    "typecheck": "node scripts/typecheck.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run check && npm run build && npm run test:e2e",
+    "check": "npm run format:check && npm run typecheck && npm run test:unit",
+    "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
+    "test:e2e": "node --test --test-concurrency=4 \"tests/e2e/**/*.test.ts\"",
+    "test:container": "docker compose build && node --test \"tests/container/**/*.test.ts\"",
+    "bench": "node scripts/bench-solver.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.55.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  }
+}

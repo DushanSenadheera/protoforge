@@ -1,0 +1,49 @@
+body {
+  background: #f3f5f2;
+  color: #213633;
+  font: 16px system-ui;
+  margin: 8vh auto;
+  max-width: 740px;
+  padding: 20px;
+}
+small {
+  color: #326e62;
+  letter-spacing: 2px;
+}
+section {
+  background: white;
+  border: 1px solid #ccd6d1;
+  border-radius: 16px;
+  padding: 26px;
+  margin: 20px 0;
+}
+button,
+select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #bbc9c5;
+  background: white;
+  font: inherit;
+}
+button {
+  background: #14594d;
+  color: white;
+  cursor: pointer;
+}
+i {
+  display: inline-block;
+  background: #743838;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.live {
+  background: #ff4444;
+  box-shadow: 0 0 18px #ff7878;
+}
+pre {
+  line-height: 1.7;
+  overflow: auto;
+}

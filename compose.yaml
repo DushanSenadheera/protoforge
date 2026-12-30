@@ -1,0 +1,53 @@
+name: protoforge
+
+x-limits: &limits
+  image: protoforge:local
+  init: true
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: '2' }
+
+services:
+  # Editor and compiler. This container is the compiler's sandbox, so keep the
+  # limits and the internal network, which has no route to the internet.
+  app:
+    <<: *limits
+    build: .
+    environment:
+      PROTOFORGE_LOCAL_BUILD: '1'
+      PORT: ${PORT:-4174}
+    networks: [sandbox]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777
+    pids_limit: 256
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2
+
+  # Docker cannot publish ports from an internal network. This passes bytes on.
+  gateway:
+    <<: *limits
+    command: [node, apps/server/src/gateway.ts]
+    environment:
+      GATEWAY_TARGET: app
+      PORT: ${PORT:-4174}
+    depends_on:
+      app: { condition: service_healthy }
+    networks: [sandbox, published]
+    # Loopback only. Both sides must match, because the server checks the Host
+    # header. Never publish this on another address.
+    ports:
+      - '127.0.0.1:${PORT:-4174}:${PORT:-4174}'
+    pids_limit: 64
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1
+
+networks:
+  sandbox:
+    internal: true
+  published:

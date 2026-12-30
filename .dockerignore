@@ -1,0 +1,15 @@
+# Only what the Dockerfile copies.
+*
+!package.json
+!package-lock.json
+!LICENSE
+!NOTICE
+!apps
+!packages
+!examples
+!scripts
+**/node_modules
+**/dist
+**/.DS_Store
+**/.env*
+**/*.log
